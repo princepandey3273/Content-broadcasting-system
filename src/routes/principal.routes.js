@@ -15,4 +15,13 @@ router.post(
   asyncHandler(principalController.reject)
 );
 
+router.get('/teachers/new', principalController.addTeacherForm);
+router.post(
+  '/teachers',
+  body('name').trim().notEmpty().withMessage('Name is required'),
+  body('email').isEmail().withMessage('A valid email is required'),
+  body('password').isLength({ min: 6 }).withMessage('Password must be at least 6 characters'),
+  asyncHandler(principalController.addTeacher)
+);
+
 module.exports = router;

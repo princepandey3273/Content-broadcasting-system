@@ -1,4 +1,5 @@
 const { validationResult } = require('express-validator');
+const bcrypt = require('bcryptjs');
 const Content = require('../models/content.model');
 const User = require('../models/user.model');
 const HttpError = require('../utils/http-error');
@@ -32,4 +33,45 @@ async function reject(req, res) {
   res.redirect('/principal/contents?status=pending');
 }
 
-module.exports = { listContents, approve, reject };
+function addTeacherForm(req, res) {
+  res.render('principal/add-teacher', {
+    title: 'Add Teacher',
+    error: null,
+    form: {}
+  });
+}
+
+async function addTeacher(req, res) {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    return res.render('principal/add-teacher', {
+      title: 'Add Teacher',
+      error: errors.array()[0].msg,
+      form: req.body
+    });
+  }
+
+  try {
+    const { name, email, password } = req.body;
+    const existing = await User.findByEmail(email);
+    if (existing) {
+      return res.render('principal/add-teacher', {
+        title: 'Add Teacher',
+        error: 'Email is already in use',
+        form: req.body
+      });
+    }
+
+    const hash = await bcrypt.hash(password, 10);
+    await User.createTeacher(name, email, hash);
+    res.redirect('/principal/contents');
+  } catch (error) {
+    res.render('principal/add-teacher', {
+      title: 'Add Teacher',
+      error: error.message,
+      form: req.body
+    });
+  }
+}
+
+module.exports = { listContents, approve, reject, addTeacherForm, addTeacher };

@@ -1,0 +1,33 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <h2>Add New Teacher</h2>
+  <a href="/principal/contents" class="btn" style="background-color: var(--text-muted);">Back to Dashboard</a>
+</div>
+
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+  <% if (error) { %>
+    <div class="alert alert-error"><%= error %></div>
+  <% } %>
+
+  <form action="/principal/teachers" method="POST">
+    <div class="form-group">
+      <label for="name">Full Name *</label>
+      <input type="text" id="name" name="name" required value="<%= typeof form !== 'undefined' && form.name ? form.name : '' %>" placeholder="e.g. John Doe">
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email Address *</label>
+      <input type="email" id="email" name="email" required value="<%= typeof form !== 'undefined' && form.email ? form.email : '' %>" placeholder="teacher@school.com">
+    </div>
+
+    <div class="form-group">
+      <label for="password">Temporary Password *</label>
+      <input type="password" id="password" name="password" required minlength="6" placeholder="At least 6 characters">
+    </div>
+
+    <button type="submit" class="btn" style="width: 100%; margin-top: 1rem; padding: 0.75rem; font-size: 1.05rem;">Create Teacher Account</button>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

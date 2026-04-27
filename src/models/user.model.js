@@ -15,4 +15,12 @@ async function listTeachers() {
   return rows;
 }
 
-module.exports = { findByEmail, findById, listTeachers };
+async function createTeacher(name, email, passwordHash) {
+  const [result] = await pool.execute(
+    'INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, "teacher")',
+    [name, email, passwordHash]
+  );
+  return result.insertId;
+}
+
+module.exports = { findByEmail, findById, listTeachers, createTeacher };
