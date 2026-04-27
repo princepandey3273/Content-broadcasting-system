@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title + ' - Content Broadcasting' : 'Content Broadcasting System' %></title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Content Broadcaster</h1>
+    <% if (typeof user !== 'undefined' && user) { %>
+      <nav>
+        <span>Welcome, <strong><%= user.name %></strong></span>
+        <% if (user.role === 'principal') { %>
+          <a href="/principal/contents">Review Dashboard</a>
+        <% } else if (user.role === 'teacher') { %>
+          <a href="/teacher/contents">My Uploads</a>
+        <% } %>
+        <form action="/auth/logout" method="POST" style="display:inline;">
+          <button type="submit" class="btn btn-danger" style="padding: 0.4rem 0.8rem; font-size: 0.85rem;">Logout</button>
+        </form>
+      </nav>
+    <% } %>
+  </header>
+  <main class="container">

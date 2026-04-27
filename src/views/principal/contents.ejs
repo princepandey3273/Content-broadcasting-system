@@ -1,0 +1,99 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <h2>Principal Review Dashboard</h2>
+</div>
+
+<div class="filters-bar">
+  <form action="/principal/contents" method="GET">
+    <div style="flex: 1;">
+      <label for="status" style="font-size: 0.85rem;">Status</label>
+      <select name="status" id="status">
+        <option value="">All Statuses</option>
+        <option value="pending" <%= typeof filters !== 'undefined' && filters.status === 'pending' ? 'selected' : '' %>>Pending</option>
+        <option value="approved" <%= typeof filters !== 'undefined' && filters.status === 'approved' ? 'selected' : '' %>>Approved</option>
+        <option value="rejected" <%= typeof filters !== 'undefined' && filters.status === 'rejected' ? 'selected' : '' %>>Rejected</option>
+      </select>
+    </div>
+    
+    <div style="flex: 1;">
+      <label for="subject" style="font-size: 0.85rem;">Subject</label>
+      <input type="text" name="subject" id="subject" placeholder="Filter by subject" value="<%= typeof filters !== 'undefined' && filters.subject ? filters.subject : '' %>">
+    </div>
+
+    <div style="flex: 1;">
+      <label for="teacherId" style="font-size: 0.85rem;">Teacher</label>
+      <select name="teacherId" id="teacherId">
+        <option value="">All Teachers</option>
+        <% if (typeof teachers !== 'undefined' && teachers) { teachers.forEach(t => { %>
+          <option value="<%= t.id %>" <%= typeof filters !== 'undefined' && String(filters.teacherId) === String(t.id) ? 'selected' : '' %>><%= t.name %></option>
+        <% }) } %>
+      </select>
+    </div>
+
+    <button type="submit" class="btn">Filter</button>
+    <a href="/principal/contents" class="btn" style="background-color: var(--text-muted);">Clear</a>
+  </form>
+</div>
+
+<% if (typeof contents !== 'undefined' && contents && contents.length > 0) { %>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Content Info</th>
+          <th>Teacher</th>
+          <th>Schedule</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% contents.forEach(item => { %>
+          <tr>
+            <td>
+              <strong><%= item.title %></strong><br>
+              <span style="font-size: 0.85rem; color: var(--text-muted);">Subject: <%= item.subject %></span><br>
+              <a href="/<%= item.file_path %>" target="_blank" style="font-size: 0.85rem; color: var(--primary);">Review File</a>
+            </td>
+            <td><%= item.teacher_name %></td>
+            <td style="font-size: 0.85rem;">
+              <% if (item.start_time && item.end_time) { %>
+                <%= new Date(item.start_time).toLocaleDateString() %> to<br>
+                <%= new Date(item.end_time).toLocaleDateString() %>
+              <% } else { %>
+                <span style="color: var(--text-muted);">Not scheduled</span>
+              <% } %>
+            </td>
+            <td>
+              <span class="badge <%= item.status %>"><%= item.status %></span>
+            </td>
+            <td>
+              <% if (item.status === 'pending') { %>
+                <div style="display: flex; gap: 0.5rem; flex-direction: column;">
+                  <form action="/principal/contents/<%= item.id %>/approve" method="POST">
+                    <button type="submit" class="btn btn-success" style="width: 100%; font-size: 0.8rem; padding: 0.4rem;">Approve</button>
+                  </form>
+                  
+                  <form action="/principal/contents/<%= item.id %>/reject" method="POST" style="display: flex; gap: 0.5rem;">
+                    <input type="text" name="rejection_reason" placeholder="Reason..." required style="flex: 1; padding: 0.4rem; font-size: 0.8rem; border-radius: 4px; border: 1px solid #ccc;">
+                    <button type="submit" class="btn btn-danger" style="font-size: 0.8rem; padding: 0.4rem;">Reject</button>
+                  </form>
+                </div>
+              <% } else { %>
+                <span style="font-size: 0.85rem; color: var(--text-muted);">Reviewed</span>
+              <% } %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } else { %>
+  <div class="card" style="text-align: center; padding: 3rem;">
+    <h3 style="color: var(--text-muted); margin-top:0;">No content matches filters</h3>
+    <p>Try adjusting your search criteria or clear filters.</p>
+  </div>
+<% } %>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,56 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <h2>Upload New Content</h2>
+  <a href="/teacher/contents" class="btn" style="background-color: var(--text-muted);">Back to List</a>
+</div>
+
+<div class="card" style="max-width: 800px; margin: 0 auto;">
+  <% if (error) { %>
+    <div class="alert alert-error"><%= error %></div>
+  <% } %>
+
+  <form action="/teacher/contents" method="POST" enctype="multipart/form-data">
+    <div class="form-group">
+      <label for="title">Title *</label>
+      <input type="text" id="title" name="title" required value="<%= typeof form !== 'undefined' && form.title ? form.title : '' %>" placeholder="e.g. Intro to Algebra">
+    </div>
+
+    <div class="form-group">
+      <label for="subject">Subject *</label>
+      <input type="text" id="subject" name="subject" required value="<%= typeof form !== 'undefined' && form.subject ? form.subject : '' %>" placeholder="e.g. Maths">
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description (Optional)</label>
+      <textarea id="description" name="description" rows="3"><%= typeof form !== 'undefined' && form.description ? form.description : '' %></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="file">Media File * (JPG, PNG, GIF)</label>
+      <input type="file" id="file" name="file" accept="image/jpeg, image/png, image/gif" required style="padding: 0.5rem; background:#f9fafb;">
+    </div>
+
+    <div style="display: flex; gap: 1rem;">
+      <div class="form-group" style="flex: 1;">
+        <label for="start_time">Start Time</label>
+        <input type="datetime-local" id="start_time" name="start_time" value="<%= typeof form !== 'undefined' && form.start_time ? form.start_time : '' %>">
+      </div>
+
+      <div class="form-group" style="flex: 1;">
+        <label for="end_time">End Time</label>
+        <input type="datetime-local" id="end_time" name="end_time" value="<%= typeof form !== 'undefined' && form.end_time ? form.end_time : '' %>">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="duration_minutes">Slot Duration (Minutes)</label>
+      <input type="number" id="duration_minutes" name="duration_minutes" min="1" max="1440" value="<%= typeof form !== 'undefined' && form.duration_minutes ? form.duration_minutes : 5 %>">
+      <small style="color: var(--text-muted); display: block; margin-top: 0.25rem;">How long this media will display on screen before rotating.</small>
+    </div>
+
+    <button type="submit" class="btn" style="width: 100%; margin-top: 1rem; padding: 0.75rem; font-size: 1.05rem;">Upload & Request Approval</button>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

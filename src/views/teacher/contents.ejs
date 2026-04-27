@@ -1,0 +1,61 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <h2>My Uploaded Content</h2>
+  <a href="/teacher/contents/new" class="btn">Upload New Content</a>
+</div>
+
+<% if (contents && contents.length > 0) { %>
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Subject</th>
+          <th>Status</th>
+          <th>Schedule</th>
+          <th>Uploaded</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% contents.forEach(item => { %>
+          <tr>
+            <td>
+              <strong><%= item.title %></strong><br>
+              <a href="/<%= item.file_path %>" target="_blank" style="font-size: 0.85rem; color: var(--primary);">View File</a>
+            </td>
+            <td><span style="text-transform: capitalize;"><%= item.subject %></span></td>
+            <td>
+              <span class="badge <%= item.status %>"><%= item.status %></span>
+              <% if (item.status === 'rejected' && item.rejection_reason) { %>
+                <div style="font-size: 0.8rem; color: var(--danger); margin-top: 0.25rem;">
+                  Reason: <%= item.rejection_reason %>
+                </div>
+              <% } %>
+            </td>
+            <td style="font-size: 0.9rem;">
+              <% if (item.start_time && item.end_time) { %>
+                <div>From: <%= new Date(item.start_time).toLocaleString() %></div>
+                <div>To: <%= new Date(item.end_time).toLocaleString() %></div>
+              <% } else { %>
+                <span style="color: var(--text-muted);">Not scheduled</span>
+              <% } %>
+              <% if (item.duration_minutes) { %>
+                <div style="margin-top:0.25rem; font-weight:500;">Loop: <%= item.duration_minutes %> min</div>
+              <% } %>
+            </td>
+            <td style="font-size: 0.9rem;"><%= new Date(item.created_at).toLocaleDateString() %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } else { %>
+  <div class="card" style="text-align: center; padding: 3rem;">
+    <h3 style="color: var(--text-muted); margin-top:0;">No content uploaded yet</h3>
+    <p>Get started by uploading your first educational piece!</p>
+    <a href="/teacher/contents/new" class="btn" style="margin-top: 1rem;">Upload Now</a>
+  </div>
+<% } %>
+
+<%- include('../partials/footer') %>
