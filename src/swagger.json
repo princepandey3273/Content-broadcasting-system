@@ -1,0 +1,77 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Content Broadcasting System API",
+    "version": "1.0.0",
+    "description": "API documentation for the Content Broadcasting System."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Local server"
+    }
+  ],
+  "paths": {
+    "/content/live/{teacherSlug}": {
+      "get": {
+        "summary": "Get Live Broadcast Content",
+        "description": "Retrieves the currently active content that should be playing on screen for a specific teacher. This endpoint calculates the active item based on rotation orders and duration schedules.",
+        "tags": ["Broadcast API"],
+        "parameters": [
+          {
+            "name": "teacherSlug",
+            "in": "path",
+            "required": true,
+            "description": "The slug or ID of the teacher (e.g., 'teacher-3' or 'teacher-2')",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subject",
+            "in": "query",
+            "required": false,
+            "description": "Optional subject filter to only loop a specific subject (e.g., 'maths', 'science')",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response with the live content.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": { "type": "string" },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": { "type": "integer" },
+                          "title": { "type": "string" },
+                          "description": { "type": "string" },
+                          "subject": { "type": "string" },
+                          "teacher": { "type": "string" },
+                          "file_url": { "type": "string" },
+                          "file_type": { "type": "string" },
+                          "duration_minutes": { "type": "integer" }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Teacher not found or no content available."
+          }
+        }
+      }
+    }
+  }
+}

@@ -10,10 +10,15 @@ const contentRoutes = require("./routes/content.routes");
 const { notFound, errorHandler } = require("./middlewares/error.middleware");
 const { attachUserFromCookie } = require("./middlewares/auth.middleware");
 
+const swaggerUi = require('swagger-ui-express');
+const swaggerDocument = require('./swagger.json');
+
 const app = express();
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
+
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
