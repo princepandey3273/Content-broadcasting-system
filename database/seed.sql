@@ -9,9 +9,9 @@ SET FOREIGN_KEY_CHECKS = 1;
 
 -- Password for all users is: password123
 INSERT INTO users (id, name, email, password_hash, role) VALUES
-(1, 'Principal Skinner', 'principal@school.edu', '$2a$10$W2nN.vG1Q0P./D366M.Npe2K.8.mZ20V8R22R77U05xYQpE5W9Txy', 'principal'),
-(2, 'Edna Krabappel', 'edna@school.edu', '$2a$10$W2nN.vG1Q0P./D366M.Npe2K.8.mZ20V8R22R77U05xYQpE5W9Txy', 'teacher'),
-(3, 'Dewey Largo', 'dewey@school.edu', '$2a$10$W2nN.vG1Q0P./D366M.Npe2K.8.mZ20V8R22R77U05xYQpE5W9Txy', 'teacher');
+(1, 'Principal Skinner', 'principal@school.edu', '$2b$10$bN8OBe331PbmBGJil.9cDOoMN.VeFN.6IDQWhKb2I1L3Q7.5f8m5y', 'principal'),
+(2, 'Edna Krabappel', 'edna@school.edu', '$2b$10$bN8OBe331PbmBGJil.9cDOoMN.VeFN.6IDQWhKb2I1L3Q7.5f8m5y', 'teacher'),
+(3, 'Dewey Largo', 'dewey@school.edu', '$2b$10$bN8OBe331PbmBGJil.9cDOoMN.VeFN.6IDQWhKb2I1L3Q7.5f8m5y', 'teacher');
 
 INSERT INTO contents (id, title, description, subject, file_path, file_type, file_size, uploaded_by, status, rejection_reason, approved_by, approved_at, start_time, end_time) VALUES
 (1, 'Math Basics: Algebra', 'Introduction to Algebra', 'maths', 'uploads/demo-math.jpg', 'image/jpeg', 150000, 2, 'approved', NULL, 1, UTC_TIMESTAMP(), UTC_TIMESTAMP(), DATE_ADD(UTC_TIMESTAMP(), INTERVAL 30 DAY)),

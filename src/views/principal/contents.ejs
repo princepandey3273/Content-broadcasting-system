@@ -7,7 +7,7 @@
 
 <div class="filters-bar">
   <form action="/principal/contents" method="GET">
-    <div style="flex: 1;">
+    <div class="filter-group" style="flex: 1;">
       <label for="status" style="font-size: 0.85rem;">Status</label>
       <select name="status" id="status">
         <option value="">All Statuses</option>
@@ -17,12 +17,12 @@
       </select>
     </div>
     
-    <div style="flex: 1;">
+    <div class="filter-group" style="flex: 1;">
       <label for="subject" style="font-size: 0.85rem;">Subject</label>
       <input type="text" name="subject" id="subject" placeholder="Filter by subject" value="<%= typeof filters !== 'undefined' && filters.subject ? filters.subject : '' %>">
     </div>
 
-    <div style="flex: 1;">
+    <div class="filter-group" style="flex: 1;">
       <label for="teacherId" style="font-size: 0.85rem;">Teacher</label>
       <select name="teacherId" id="teacherId">
         <option value="">All Teachers</option>
@@ -32,8 +32,10 @@
       </select>
     </div>
 
-    <button type="submit" class="btn">Filter</button>
-    <a href="/principal/contents" class="btn" style="background-color: var(--text-muted);">Clear</a>
+    <div class="filter-actions" style="display: flex; gap: 1rem;">
+      <button type="submit" class="btn">Filter</button>
+      <a href="/principal/contents" class="btn" style="background-color: var(--text-muted);">Clear</a>
+    </div>
   </form>
 </div>
 
