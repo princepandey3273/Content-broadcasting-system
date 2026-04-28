@@ -1,5 +1,4 @@
-CREATE DATABASE IF NOT EXISTS content_broadcasting CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE content_broadcasting;
+
 
 CREATE TABLE IF NOT EXISTS users (
   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,

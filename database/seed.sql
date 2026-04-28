@@ -1,4 +1,4 @@
-USE content_broadcasting;
+
 
 SET FOREIGN_KEY_CHECKS = 0;
 TRUNCATE TABLE content_schedules;
